@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keerthi Krishna Murthy — EEE Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep: #061410;
+    --bg-panel: #0e2a1f;
+    --bg-panel-2: #123a2a;
+    --line: #1f4a35;
+    --neon: #39ff8f;
+    --neon-cyan: #4dfcff;
+    --neon-dim: #1f7a55;
+    --text-bright: #eafff2;
+    --text-muted: #a9d4bd;
+    --text-faint: #5f9078;
+    --radius: 10px;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background: var(--bg-deep); color: var(--text-bright); font-family: var(--font-body); line-height: 1.6; min-height: 100vh; position: relative; overflow-x: hidden; }
+  ::selection{ background: var(--neon); color: #06170f; }
+  a{ color: inherit; }
+
+  #neon-bg{ position: fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+    background: radial-gradient(ellipse at 15% 10%, rgba(57,255,143,0.08) 0%, transparent 45%), radial-gradient(ellipse at 85% 80%, rgba(77,252,255,0.06) 0%, transparent 50%), var(--bg-deep); }
+  .neon-streak{ position:absolute; height:2px; width: 340px; border-radius:4px; filter: blur(1px); opacity: 0.65;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    box-shadow: 0 0 18px 3px rgba(57,255,143,0.55), 0 0 40px 8px rgba(57,255,143,0.15); animation: drift linear infinite; }
+  .neon-streak.cyan{ background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    box-shadow: 0 0 18px 3px rgba(77,252,255,0.5), 0 0 40px 8px rgba(77,252,255,0.15); }
+  @keyframes drift{ 0%{ transform: translate(-20vw, 0) rotate(var(--angle,-12deg)); opacity:0; } 8%{ opacity:0.7; } 92%{ opacity:0.7; } 100%{ transform: translate(120vw, 40vh) rotate(var(--angle,-12deg)); opacity:0; } }
+  .spark{ position:absolute; width:4px; height:4px; border-radius:50%; background: var(--neon); box-shadow: 0 0 8px 2px rgba(57,255,143,0.9); animation: float ease-in-out infinite; }
+  @keyframes float{ 0%,100%{ transform: translateY(0); opacity:0.3; } 50%{ transform: translateY(-24px); opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .neon-streak, .spark{ animation: none !important; opacity:0.3; } }
+
+  nav{ position: sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding: 16px 6vw;
+    background: rgba(6,20,16,0.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .brand{ font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 0.06em; color: var(--neon); text-shadow: 0 0 10px rgba(57,255,143,0.5); }
+  .navlinks{ display:flex; gap: clamp(10px, 1.6vw, 22px); list-style:none; font-size: 0.82rem; flex-wrap: wrap; }
+  .navlinks a{ text-decoration:none; color: var(--text-muted); transition: color .2s; }
+  .navlinks a:hover{ color: var(--neon); }
+
+  main{ position: relative; z-index: 1; }
+  section{ position: relative; padding: 90px 6vw; max-width: 1150px; margin: 0 auto; }
+  .eyebrow{ font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--neon); margin-bottom: 14px; display:flex; align-items:center; gap:10px; text-shadow: 0 0 8px rgba(57,255,143,0.4); }
+  .eyebrow::before{ content:''; width:18px; height:1px; background: var(--neon-dim); display:inline-block; }
+  h1,h2,h3{ font-family: var(--font-display); font-weight: 600; }
+  h2{ font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 34px; color: var(--text-bright); }
+
+  #hero{ padding-top: 110px; padding-bottom: 60px; min-height: 84vh; display:grid; grid-template-columns: 1.2fr 1fr; align-items:center; gap: 30px; }
+  @media(max-width: 860px){ #hero{ grid-template-columns: 1fr; } #hero .circuit-wrap{ order:-1; height: 220px; opacity:0.6; } }
+  .avatar{ width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(145deg, var(--bg-panel-2), var(--bg-panel)); border: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-family: var(--font-display); font-size: 1.6rem; color: var(--neon); margin-bottom: 28px; box-shadow: 0 0 24px rgba(57,255,143,0.15); }
+  .hero-name{ font-size: clamp(2.2rem, 5.4vw, 3.8rem); line-height: 1.05; letter-spacing: -0.01em; }
+  .role-cycle{ margin-top:16px; height: 2.1rem; display:flex; align-items:center; }
+  .role-cycle span{ font-family: var(--font-mono); font-size: clamp(1.05rem,2.2vw,1.4rem); color: var(--neon);
+    text-shadow: 0 0 12px rgba(57,255,143,0.6), 0 0 24px rgba(57,255,143,0.3); opacity:0; transition: opacity .5s ease; }
+  .role-cycle span.visible{ opacity:1; }
+  .hero-tagline{ margin-top: 14px; font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--text-muted); max-width: 560px; }
+  .circuit-wrap{ position:relative; height: 460px; }
+  .circuit-wrap svg{ width:100%; height:100%; }
+
+  #about p{ color: var(--text-muted); max-width: 720px; font-size: 1.02rem; white-space: pre-wrap; }
+
+  .personal-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 16px; }
+  .personal-item{ background: var(--bg-panel); border:1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .personal-item .label{ font-family: var(--font-mono); font-size:0.7rem; color: var(--text-faint); text-transform:uppercase; margin-bottom:6px; }
+  .personal-item .value{ font-size: 1rem; color: var(--text-bright); }
+
+  .skill-list{ display:flex; flex-direction:column; gap: 16px; max-width: 620px; }
+  .skill-item-head{ display:flex; justify-content:space-between; font-family: var(--font-mono); font-size: 0.85rem; margin-bottom:6px; }
+  .skill-item-head .pct{ color: var(--neon); }
+  .skill-bar-track{ height:9px; background: var(--bg-panel-2); border-radius:5px; overflow:hidden; border:1px solid var(--line); }
+  .skill-bar-fill{ height:100%; background: linear-gradient(90deg, var(--neon-dim), var(--neon)); box-shadow: 0 0 8px rgba(57,255,143,0.5); border-radius:5px; }
+
+  .project-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card{ background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .card:hover{ transform: translateY(-3px); border-color: var(--neon-dim); box-shadow: 0 0 24px rgba(57,255,143,0.1); }
+  .card h3{ font-size: 1.1rem; margin-bottom: 8px; }
+  .card p{ color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .card .meta{ font-family: var(--font-mono); font-size: 0.75rem; color: var(--neon); margin-bottom: 8px; }
+  .tool-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .tool-tag{ font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); border: 1px solid var(--line); padding: 3px 8px; border-radius: 4px; }
+
+  .timeline{ border-left: 2px solid var(--line); padding-left: 24px; display:flex; flex-direction:column; gap: 26px; }
+  .timeline-item{ position: relative; }
+  .timeline-item::before{ content:''; position:absolute; left:-30px; top:4px; width:9px; height:9px; border-radius:50%; background: var(--neon); box-shadow: 0 0 8px rgba(57,255,143,0.7); }
+  .timeline-item h3{ font-size: 1.05rem; }
+  .timeline-item .years{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--neon); }
+  .timeline-item p{ color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+  .cert-link-row{ margin-top:8px; }
+
+  .cert-list{ display:flex; flex-direction:column; gap: 10px; }
+  .cert-row{ display:flex; align-items:center; justify-content:space-between; gap: 12px; background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+  .cert-row .cert-name{ font-size: 0.95rem; }
+  .cert-open{ font-family: var(--font-mono); font-size: 0.75rem; color: var(--neon); text-decoration:none; border: 1px solid var(--neon-dim); padding: 6px 12px; border-radius: 6px; white-space:nowrap; }
+  .cert-open:hover{ background: rgba(57,255,143,0.1); }
+  .empty-note{ color: var(--text-faint); font-size: 0.9rem; font-style: italic; }
+
+  .contact-grid{ display:flex; flex-wrap:wrap; gap: 14px; }
+  .contact-pill{ display:flex; align-items:center; gap:10px; background: var(--bg-panel); border: 1px solid var(--line); border-radius: 999px; padding: 12px 20px; text-decoration:none; font-size: 0.9rem; }
+  .contact-pill:hover{ border-color: var(--neon-dim); }
+  .contact-pill .label{ font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); text-transform: uppercase; }
+
+  footer{ position:relative; z-index:1; text-align:center; padding: 40px 6vw 90px; color: var(--text-faint); font-size: 0.8rem; font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+<div id="neon-bg"></div>
+<nav>
+  <div class="brand">KKM // EEE</div>
+  <ul class="navlinks">
+    <li><a href="#personal">Profile</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#internships">Internships</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<main id="app"></main>
+<footer>Built by Keerthi Krishna Murthy</footer>
+
+<script>
+/* =========================================================================
+   EDIT YOUR CONTENT HERE. Nothing below this object needs to change.
+   - For certificate/photo files: upload the file to your GitHub repo
+     (e.g. in a folder called "certs/"), then set the path below,
+     e.g. certificate: "certs/sslc.pdf"  or  certificate: "certs/hsc.jpg"
+   - Leave certificate: null if you don't have one to link yet.
+   ========================================================================= */
+const data = {
+  name: "Keerthi Krishna Murthy",
+
+  // These three roles cycle one at a time in neon on the homepage
+  roles: ["Arduino Developer", "VLSI Designer", "Embedded Systems Engineer"],
+
+  tagline: "Electrical & Electronics Engineering Student",
+
+  about: "Write a short bio here — where you study, what year you're in, and what draws you to renewable energy, VLSI, and embedded systems.",
+
+  personal: {
+    age: "",          // e.g. "20"
+    dob: "",          // e.g. "14 March 2005"
+    year: "",         // e.g. "3rd year, 2027 batch"
+    languages: ""     // e.g. "English, Tamil, Hindi"
+  },
+
+  // percent is 0-100, controls the glowing bar length
+  skills: [
+    { name: "MATLAB & Simulink", percent: 70 },
+    { name: "Verilog / VHDL", percent: 60 },
+    { name: "PCB Design", percent: 55 },
+    { name: "Arduino & Embedded C", percent: 75 },
+    { name: "Python", percent: 65 }
+  ],
+
+  projects: [
+    { title: "Your first project", desc: "Describe what it does and why you built it.", tools: "Tool 1, Tool 2" }
+  ],
+
+  internships: [
+    { role: "Your role", company: "Company name", duration: "Month 20XX – Month 20XX", desc: "What you worked on." }
+  ],
+
+  education: [
+    { degree: "B.E./B.Tech in Electrical & Electronics Engineering", place: "Your College Name", years: "20XX – 20XX", note: "", certificate: null },
+    { degree: "HSC / 12th Standard", place: "Your School Name", years: "20XX", note: "", certificate: null },
+    { degree: "SSLC / 10th Standard", place: "Your School Name", years: "20XX", note: "", certificate: null }
+  ],
+
+  // name + path to the file you uploaded in your repo
+  certifications: [
+    // { name: "NPTEL — Power Electronics", file: "certs/nptel-power-electronics.pdf" }
+  ],
+
+  contact: {
+    email: "",
+    linkedin: "",
+    github: "",
+    phone: ""
+  }
+};
+/* ========================= END OF EDITABLE CONTENT ========================= */
+
+function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function circuitSVG(){
+  return `
+  <svg viewBox="0 0 320 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g stroke="#1f4a35" stroke-width="1.5" filter="url(#glow)">
+      <path d="M20 40 H120 V120 H220 V60 H300"/><path d="M20 120 H80 V200 H180 V160 H300"/>
+      <path d="M20 200 H60 V280 H160 V240 H300"/><path d="M20 280 H100 V360 H240 V320 H300"/>
+      <path d="M20 360 H140 V420 H300"/><path d="M60 40 V0" /><path d="M180 60 V0"/><path d="M260 320 V460"/><path d="M100 420 V460"/>
+    </g>
+    <g stroke="#39ff8f" stroke-width="1.8" filter="url(#glow)" opacity="0.9">
+      <path d="M20 40 H120 V120 H220 V60 H300"/><path d="M20 200 H60 V280 H160 V240 H300"/>
+    </g>
+    <g fill="#0e2a1f" stroke="#39ff8f" stroke-width="1.5">
+      <circle cx="20" cy="40" r="5"/><circle cx="120" cy="40" r="5"/><circle cx="220" cy="120" r="5"/><circle cx="300" cy="60" r="5"/>
+      <circle cx="20" cy="120" r="5"/><circle cx="80" cy="120" r="5"/><circle cx="180" cy="200" r="5"/><circle cx="300" cy="160" r="5"/>
+      <circle cx="20" cy="200" r="5"/><circle cx="60" cy="200" r="5"/><circle cx="160" cy="280" r="5"/><circle cx="300" cy="240" r="5"/>
+      <circle cx="20" cy="280" r="5"/><circle cx="100" cy="280" r="5"/><circle cx="240" cy="360" r="5"/><circle cx="300" cy="320" r="5"/>
+      <circle cx="20" cy="360" r="5"/><circle cx="140" cy="360" r="5"/><circle cx="140" cy="420" r="5"/><circle cx="300" cy="420" r="5"/>
+    </g>
+    <circle r="4" fill="#4dfcff"><animateMotion dur="4s" repeatCount="indefinite" path="M20 40 H120 V120 H220 V60 H300"/></circle>
+    <circle r="4" fill="#4dfcff"><animateMotion dur="5.5s" repeatCount="indefinite" path="M20 200 H60 V280 H160 V240 H300"/></circle>
+  </svg>`;
+}
+
+function renderHero(){
+  const initials = (data.name||"?").split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  return `
+  <section id="hero">
+    <div>
+      <div class="avatar">${initials}</div>
+      <h1 class="hero-name">${escapeHtml(data.name)}</h1>
+      <div class="role-cycle"><span id="role-cycle-text"></span></div>
+      <p class="hero-tagline">${escapeHtml(data.tagline)}</p>
+    </div>
+    <div class="circuit-wrap">${circuitSVG()}</div>
+  </section>`;
+}
+
+function renderPersonal(){
+  const p = data.personal;
+  const rows = [
+    { label:'Age', value: p.age },
+    { label:'Date of birth', value: p.dob },
+    { label:'Year of study', value: p.year },
+    { label:'Languages known', value: p.languages }
+  ];
+  return `
+  <section id="personal">
+    <div class="eyebrow">Profile</div>
+    <div class="personal-grid">
+      ${rows.map(r => `<div class="personal-item"><div class="label">${r.label}</div><div class="value">${escapeHtml(r.value) || '—'}</div></div>`).join('')}
+    </div>
+  </section>`;
+}
+
+function renderAbout(){
+  return `<section id="about"><div class="eyebrow">About</div><p>${escapeHtml(data.about)}</p></section>`;
+}
+
+function renderSkills(){
+  return `
+  <section id="skills">
+    <div class="eyebrow">Skills & Tools</div>
+    <div class="skill-list">
+      ${data.skills.map(s => `
+        <div>
+          <div class="skill-item-head"><span>${escapeHtml(s.name)}</span><span class="pct">${s.percent}%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:${s.percent}%"></div></div>
+        </div>
+      `).join('')}
+    </div>
+  </section>`;
+}
+
+function renderProjects(){
+  return `
+  <section id="projects">
+    <div class="eyebrow">Projects</div>
+    <div class="project-grid">
+      ${data.projects.map(p => `
+        <div class="card">
+          <h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.desc)}</p>
+          <div class="tool-row">${(p.tools||'').split(',').filter(t=>t.trim()).map(t=>`<span class="tool-tag">${escapeHtml(t.trim())}</span>`).join('')}</div>
+        </div>
+      `).join('')}
+    </div>
+  </section>`;
+}
+
+function renderInternships(){
+  return `
+  <section id="internships">
+    <div class="eyebrow">Internships</div>
+    <div class="project-grid">
+      ${data.internships.map(p => `
+        <div class="card">
+          <h3>${escapeHtml(p.role)}</h3>
+          <div class="meta">${escapeHtml(p.company)} · ${escapeHtml(p.duration)}</div>
+          <p>${escapeHtml(p.desc)}</p>
+        </div>
+      `).join('')}
+    </div>
+  </section>`;
+}
+
+function renderEducation(){
+  return `
+  <section id="education">
+    <div class="eyebrow">Education</div>
+    <div class="timeline">
+      ${data.education.map(e => `
+        <div class="timeline-item">
+          <h3>${escapeHtml(e.degree)}</h3>
+          <div class="years">${escapeHtml(e.place)} · ${escapeHtml(e.years)}</div>
+          ${e.note ? `<p>${escapeHtml(e.note)}</p>` : ''}
+          ${e.certificate ? `<div class="cert-link-row"><a class="cert-open" href="${escapeHtml(e.certificate)}" target="_blank" rel="noopener">View certificate</a></div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  </section>`;
+}
+
+function renderCertifications(){
+  return `
+  <section id="certifications">
+    <div class="eyebrow">Certifications & Achievements</div>
+    <div class="cert-list">
+      ${data.certifications.length === 0 ? `<div class="empty-note">No certificates added yet.</div>` : ''}
+      ${data.certifications.map(c => `
+        <div class="cert-row">
+          <span class="cert-name">${escapeHtml(c.name)}</span>
+          <a class="cert-open" href="${escapeHtml(c.file)}" target="_blank" rel="noopener">View</a>
+        </div>
+      `).join('')}
+    </div>
+  </section>`;
+}
+
+function renderContact(){
+  const c = data.contact;
+  const pills = [
+    c.email ? {label:'Email', href:`mailto:${c.email}`, text:c.email} : null,
+    c.linkedin ? {label:'LinkedIn', href:c.linkedin, text:'LinkedIn'} : null,
+    c.github ? {label:'GitHub', href:c.github, text:'GitHub'} : null,
+    c.phone ? {label:'Phone', href:`tel:${c.phone}`, text:c.phone} : null,
+  ].filter(Boolean);
+  return `
+  <section id="contact">
+    <div class="eyebrow">Contact</div>
+    <div class="contact-grid">
+      ${pills.length ? pills.map(p=>`<a class="contact-pill" href="${escapeHtml(p.href)}" target="_blank" rel="noopener"><span class="label">${p.label}</span>${escapeHtml(p.text)}</a>`).join('') : `<div class="empty-note">No contact details added yet.</div>`}
+    </div>
+  </section>`;
+}
+
+function render(){
+  document.getElementById('app').innerHTML = `
+    ${renderHero()}
+    ${renderPersonal()}
+    ${renderAbout()}
+    ${renderSkills()}
+    ${renderProjects()}
+    ${renderInternships()}
+    ${renderEducation()}
+    ${renderCertifications()}
+    ${renderContact()}
+  `;
+  startRoleCycle();
+}
+
+let roleTimer = null;
+function startRoleCycle(){
+  if(roleTimer) clearInterval(roleTimer);
+  const el = document.getElementById('role-cycle-text');
+  if(!el || !data.roles.length) return;
+  let i = 0;
+  el.textContent = data.roles[0];
+  el.classList.add('visible');
+  roleTimer = setInterval(() => {
+    el.classList.remove('visible');
+    setTimeout(() => {
+      i = (i + 1) % data.roles.length;
+      el.textContent = data.roles[i];
+      el.classList.add('visible');
+    }, 500);
+  }, 2200);
+}
+
+function buildNeonBackground(){
+  const bg = document.getElementById('neon-bg');
+  for(let i=0;i<7;i++){
+    const el = document.createElement('div');
+    el.className = 'neon-streak' + (i % 2 === 0 ? '' : ' cyan');
+    el.style.top = (Math.random()*90) + 'vh';
+    el.style.animationDelay = (Math.random()*10) + 's';
+    el.style.animationDuration = (9 + Math.random()*8) + 's';
+    el.style.setProperty('--angle', (-18 + Math.random()*10) + 'deg');
+    bg.appendChild(el);
+  }
+  for(let i=0;i<16;i++){
+    const el = document.createElement('div');
+    el.className = 'spark';
+    el.style.left = (Math.random()*100) + 'vw';
+    el.style.top = (Math.random()*100) + 'vh';
+    el.style.animationDuration = (3 + Math.random()*4) + 's';
+    el.style.animationDelay = (Math.random()*4) + 's';
+    bg.appendChild(el);
+  }
+}
+
+buildNeonBackground();
+render();
+</script>
+</body>
+</html>
